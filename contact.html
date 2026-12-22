@@ -22,7 +22,7 @@
   <section id="contact">
     <h2>Contact Me</h2>
     <p>Please fill in the form below to send a message or inquiry.</p>
-    <form action="#" method="post">
+   <form id="contactForm" action="#" method="post" novalidate>
       <label for="fullname">Full Name:</label>
       <input type="text" id="fullname" name="fullname" placeholder="e.g. Ali Ahmad" required>
 
@@ -41,7 +41,9 @@
 
       <button type="submit" class="btn-submit">Send Message</button>
       <button type="reset" class="btn-reset">Clear Form</button>
+      
     </form>
+<div id="formMessage" role="status"></div>
   </section>
 
   <!-- 3. DIRECT CONTACT INFORMATION -->
@@ -58,6 +60,6 @@
   <footer>
     <p>&copy; 2026 Muhammad Wafiq Bin Akmal Hamdy. All Rights Reserved.</p>
   </footer>
-
+<script src="script.js"></script>
 </body>
 </html>
