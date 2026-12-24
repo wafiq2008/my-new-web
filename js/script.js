@@ -6,6 +6,10 @@ const messageBox = document.getElementById("formMessage");
 
 const resetBtn = document.querySelector(".btn-reset");
 
+const messageInput = document.getElementById("message");
+
+const charCount = document.getElementById("charCount");
+
 // 2. Listen for when the user clicks "Send Message"
 contactForm.addEventListener("submit", function (event) {
 
@@ -36,7 +40,7 @@ contactForm.addEventListener("submit", function (event) {
     // Check 2: Email validation
     if (!email.includes("@") || !email.includes(".")) {
 
-        messageBox.textContent = "Please enter a valid email address.";
+        messageBox.textContent = "Please enter a valid email address (e.g., name@email.com).";
 
         messageBox.className = "msg-error";
 
@@ -54,11 +58,13 @@ contactForm.addEventListener("submit", function (event) {
     }
 
     // Success
-    messageBox.textContent = `Thank you, Your message has been received.`;
+    messageBox.textContent = `Thank you, ${fullname}! Your "${purposeText}" message has been received.`;
 
     messageBox.className = "msg-success";
 
     contactForm.reset();
+
+    charCount.textContent = "0 / 300 characters";
 
 });
 
@@ -68,5 +74,14 @@ resetBtn.addEventListener("click", function () {
     messageBox.textContent = "";
 
     messageBox.className = "";
+
+    charCount.textContent = "0 / 300 characters";
+
+});
+
+// 4. Live character counter
+messageInput.addEventListener("input", function () {
+
+    charCount.textContent = `${messageInput.value.length} / 300 characters`;
 
 });
